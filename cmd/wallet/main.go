@@ -30,6 +30,7 @@ func main() {
 	defer stop()
 
 	go func() {
+		logger.Info("wallet service listening", "addr", srv.Addr)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			logger.Error("server error", "error", err)
 			os.Exit(1)
